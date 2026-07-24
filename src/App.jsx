@@ -76,7 +76,7 @@ function IntroScreen({ onEnter }) {
         rotation: Math.random() * Math.PI * 2,
         vr: (Math.random() - 0.5) * 0.002,
         size: 14 + Math.random() * 32,
-        opacity: 0.06 + Math.random() * 0.14,
+        opacity: 0.14 + Math.random() * 0.22,
         type: kind < 0.35 ? "bracket" : kind < 0.6 ? "tick" : kind < 0.8 ? "line" : "dot",
         accent: Math.random() < 0.12,
         phase: Math.random() * Math.PI * 2,
@@ -109,7 +109,7 @@ function IntroScreen({ onEnter }) {
         const color = el.accent ? C.brick : C.inkDim;
         ctx.strokeStyle = color;
         ctx.fillStyle = color;
-        ctx.lineWidth = el.accent ? 1.2 : 0.8;
+        ctx.lineWidth = el.accent ? 1.7 : 1.1;
         ctx.lineCap = "round";
 
         const s = el.size;
@@ -258,7 +258,7 @@ function IntroScreen({ onEnter }) {
           opacity: phase >= 3 ? 1 : 0,
           transition: "opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1) 0.3s",
         }}>
-          Measuring the distance between what Singapore's graduates expect — and what the market pays.
+          Measuring the distance between what Singapore's graduates expect and what the market pays.
         </div>
 
         {/* Enter button */}
@@ -338,7 +338,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 8.8, reservation: 5790, clearing: 5300 },
       { q: "Q1'25", gap: 8.4, reservation: 5800, clearing: 5350 },
     ],
-    aiInsight: "Tech's reservation gap has compressed 41% since 2023 — one of the fastest corrections in Singapore. Strong demand from cloud and AI hiring is pulling clearing wages up rather than expectations down. Diploma holders face the widest relative gap, likely reflecting credential screening in enterprise roles.",
+    aiInsight: "Tech's reservation gap has compressed 41% since 2023, one of the fastest corrections in Singapore. Strong demand from cloud and AI hiring is pulling clearing wages up rather than expectations down. Diploma holders face the widest relative gap, likely reflecting credential screening in enterprise roles.",
   },
   {
     id: "finance", name: "Finance & Banking", icon: "FIN",
@@ -362,7 +362,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 21.4, reservation: 6200, clearing: 5000 },
       { q: "Q1'25", gap: 21.6, reservation: 6200, clearing: 5100 },
     ],
-    aiInsight: "Finance exhibits classic Reservation Status persistence. The prestige premium attached to front-office banking roles keeps expectations rigid even as mid-office and ops wages stagnate. PhD holders face the worst gap — academic credentials don't map to banking hierarchy the way candidates expect.",
+    aiInsight: "Finance exhibits classic Reservation Status persistence. The prestige premium attached to front-office banking roles keeps expectations rigid even as mid-office and ops wages stagnate. PhD holders face the worst gap, since academic credentials don't map to banking hierarchy the way candidates expect.",
   },
   {
     id: "engineering", name: "Engineering", icon: "ENG",
@@ -386,7 +386,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 22.8, reservation: 4780, clearing: 3820 },
       { q: "Q1'25", gap: 23.1, reservation: 4800, clearing: 3900 },
     ],
-    aiInsight: "Engineering's gap is actively widening — a red flag. University prestige narratives haven't adjusted to Singapore's shift toward services. The physical engineering job market is structurally smaller than the graduate pipeline, creating persistent oversupply that clearing wages reflect but expectations don't.",
+    aiInsight: "Engineering's gap is actively widening, a warning sign. University prestige narratives haven't adjusted to Singapore's shift toward services. The physical engineering job market is structurally smaller than the graduate pipeline, creating persistent oversupply that clearing wages reflect but expectations don't.",
   },
   {
     id: "healthcare", name: "Healthcare", icon: "MED",
@@ -410,7 +410,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 10.8, reservation: 4180, clearing: 3750 },
       { q: "Q1'25", gap: 10.5, reservation: 4200, clearing: 3800 },
     ],
-    aiInsight: "Healthcare is the closest Singapore gets to gap equilibrium. Structural demand from an aging population keeps clearing wages rising toward expectations. The diploma-level gap is nearly zero — vocational healthcare tracks are correctly priced.",
+    aiInsight: "Healthcare is the closest Singapore gets to gap equilibrium. Structural demand from an aging population keeps clearing wages rising toward expectations. The diploma-level gap is nearly zero, meaning vocational healthcare tracks are correctly priced.",
   },
   {
     id: "legal", name: "Legal", icon: "LAW",
@@ -456,7 +456,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 54.2, reservation: 4460, clearing: 2650 },
       { q: "Q1'25", gap: 55.2, reservation: 4500, clearing: 2900 },
     ],
-    aiInsight: "Arts & Design is Singapore's clearest case of Anomic Terror — Merton's strain between cultural goals (creative prestige) and institutional means (a market that structurally underpays creative work). MFA holders face the worst gap in any sector: 77%. AI-driven content generation is compressing clearing wages further.",
+    aiInsight: "Arts & Design is Singapore's clearest case of Anomic Terror: Merton's strain between cultural goals (creative prestige) and institutional means (a market that structurally underpays creative work). MFA holders face the worst gap in any sector: 77%. AI-driven content generation is compressing clearing wages further.",
   },
   {
     id: "business", name: "Business & Management", icon: "BIZ",
@@ -502,7 +502,7 @@ const SECTORS = [
       { q: "Q4'24", gap: 46.2, reservation: 4950, clearing: 3250 },
       { q: "Q1'25", gap: 47.1, reservation: 5000, clearing: 3400 },
     ],
-    aiInsight: "Sciences is Singapore's hidden crisis sector. The biomedical push of the 2000s–2010s created a prestige narrative around research careers, but local industry never scaled to absorb the pipeline. PhD holders face a 60% gap — the worst degree-level gap in Singapore — because research salary expectations collide with far more candidates than PI positions.",
+    aiInsight: "Sciences is Singapore's hidden crisis sector. The biomedical push of the 2000s–2010s created a prestige narrative around research careers, but local industry never scaled to absorb the pipeline. PhD holders face a 60% gap, the worst degree-level gap in Singapore, because research salary expectations collide with far more candidates than PI positions.",
   },
 ];
 
@@ -566,8 +566,8 @@ function Caliper({ clearing, reservation, gap, width = 340, height = 76, small =
       </svg>
       {showLabel && (
         <div style={{ display: "flex", justifyContent: "center", gap: 14, marginTop: 4, fontFamily: mono, fontSize: 9, letterSpacing: 0.4 }}>
-          <span style={{ color: C.forestDim }}>● clearing — observed (MOM/MOE)</span>
-          <span style={{ color: gColor }}>● reservation — modeled estimate</span>
+          <span style={{ color: C.forestDim }}>● clearing: observed (MOM/MOE)</span>
+          <span style={{ color: gColor }}>● reservation: modeled estimate</span>
         </div>
       )}
     </div>
@@ -578,7 +578,7 @@ function Note({ text }) {
   return (
     <div style={{ borderLeft: `2px solid ${C.brick}`, paddingLeft: 18, paddingTop: 2, paddingBottom: 2 }}>
       <div style={{ fontSize: 10, fontFamily: mono, textTransform: "uppercase", letterSpacing: 1.5, color: C.brickDim, marginBottom: 8, fontWeight: 600 }}>
-        Analyst's Note — AI Reading
+        Analyst's Note · AI Reading
       </div>
       <div style={{ fontSize: 14, lineHeight: 1.7, color: C.inkSec, fontFamily: serif, fontStyle: "italic" }}>{text}</div>
     </div>
@@ -666,13 +666,13 @@ function Dashboard({ onSelectSector }) {
         borderTop: `1px solid ${C.ink}`, borderBottom: `1px solid ${C.ink}`,
         backgroundImage: `radial-gradient(${C.ruleStrong} 0.5px, transparent 0.5px)`, backgroundSize: "16px 16px",
       }}>
-        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: 2, color: C.inkDim, textTransform: "uppercase", marginBottom: 14 }}>Composite Reading — Singapore</div>
+        <div style={{ fontFamily: mono, fontSize: 11, letterSpacing: 2, color: C.inkDim, textTransform: "uppercase", marginBottom: 14 }}>Composite Reading, Singapore</div>
         <div style={{ fontFamily: serif, fontSize: 80, fontWeight: 600, color: C.brick, lineHeight: 1, letterSpacing: -1 }}><AnimatedNumber value={OVERALL_GAP} />%</div>
         <div style={{ fontFamily: serif, fontSize: 17, fontStyle: "italic", color: C.ink, marginTop: 14, maxWidth: 460, marginLeft: "auto", marginRight: "auto" }}>
           The gap between what Singapore's graduates expect to earn, and what the market actually pays.
         </div>
         <div style={{ fontFamily: mono, fontSize: 10.5, color: C.inkDim, marginTop: 10, maxWidth: 480, marginLeft: "auto", marginRight: "auto", letterSpacing: 0.3, lineHeight: 1.6 }}>
-          This measures where sectors have structurally underpaid relative to prestige norms — it is not a verdict on any individual's judgement. Clearing wages are grounded in published MOE/MOM data; reservation wages are modeled estimates, not observed figures. See Methodology.
+          This measures where sectors have structurally underpaid relative to prestige norms. It is not a verdict on any individual's judgement. Clearing wages are grounded in published MOE/MOM data; reservation wages are modeled estimates, not observed figures. See Methodology.
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, fontFamily: mono, fontSize: 11 }}>
           <ArrowUpRight size={13} color={C.brick} />
@@ -701,7 +701,7 @@ function Dashboard({ onSelectSector }) {
         </ResponsiveContainer>
       </div>
       <div style={{ marginBottom: 36 }}>
-        <Note text="Singapore's composite reservation gap has risen steadily from 25.8% to 28.8% over two years. This is not a recession signal — it's structural. Prestige expectations are sticky (loss aversion applies to status, not just money), while clearing wages respond to real supply and demand. Sectors with strong demand — Tech, Healthcare — are self-correcting; those without — Arts, Sciences, Legal — are diverging." />
+        <Note text="Singapore's composite reservation gap has risen steadily from 25.8% to 28.8% over two years. This is not a recession signal; it's structural. Prestige expectations are sticky (loss aversion applies to status, not just money), while clearing wages respond to real supply and demand. Sectors with strong demand, like Tech and Healthcare, are self-correcting, while those without, like Arts, Sciences, and Legal, are diverging." />
       </div>
 
       {/* Closing-gap callout — surfaces the positive counter-narrative */}
@@ -718,12 +718,12 @@ function Dashboard({ onSelectSector }) {
           ))}
         </div>
         <div style={{ fontSize: 12.5, color: C.inkSec, marginTop: 12, fontFamily: body, lineHeight: 1.6, maxWidth: 640 }}>
-          If timing matters to your decision, these sectors are the ones where market-clearing wages are actively catching up to expectations — not sectors where you'd need to lower yours.
+          If timing matters to your decision, these sectors are the ones where market-clearing wages are actively catching up to expectations, not sectors where you'd need to lower yours.
         </div>
       </div>
 
       <div style={{ fontFamily: serif, fontSize: 16, fontWeight: 600, color: C.ink, marginBottom: 2 }}>Sector Ledger</div>
-      <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.8 }}>Ranked by gap severity — click a row to open</div>
+      <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 8, textTransform: "uppercase", letterSpacing: 0.8 }}>Ranked by gap severity. Click a row to open.</div>
       <div style={{ borderTop: `2px solid ${C.ink}`, overflowX: "auto", WebkitOverflowScrolling: "touch" }}>
         {sorted.map((s, i) => <SectorRow key={s.id} sector={s} index={i} onClick={() => onSelectSector(s)} />)}
       </div>
@@ -764,7 +764,7 @@ function SectorDetail({ sector, onBack }) {
         </div>
       </div>
       <div style={{ marginBottom: 32, textAlign: "center", padding: "24px 0", borderTop: `1px solid ${C.rule}`, borderBottom: `1px solid ${C.rule}` }}>
-        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 1, marginBottom: 16 }}>Measured Span — Monthly SGD</div>
+        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 1, marginBottom: 16 }}>Measured Span (Monthly SGD)</div>
         <Caliper clearing={sector.clearingWage} reservation={sector.reservationWage} gap={gap} width={420} height={90} showLabel />
       </div>
       <div style={{ marginBottom: 32 }}>
@@ -840,16 +840,16 @@ function PersonalAssessment() {
     let gapSize, gapColor, fallbackRecommendation;
     if (personalGap <= 5) {
       gapSize = "Narrow Gap"; gapColor = C.forest;
-      fallbackRecommendation = `Your expected salary sits within 5% of the experience-adjusted clearing wage for ${sec.name}. This sector is currently pricing close to what you expect — the market here has largely caught up. A standard search timeline of one to three months is typical at this alignment.`;
+      fallbackRecommendation = `Your expected salary sits within 5% of the experience-adjusted clearing wage for ${sec.name}. This sector is currently pricing close to what you expect, since the market here has largely caught up. A standard search timeline of one to three months is typical at this alignment.`;
     } else if (personalGap <= 20) {
       gapSize = "Moderate Gap"; gapColor = C.ochre;
-      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above where ${sec.name} is currently clearing. That's not a miscalibration on your part — it reflects that only a portion of employers in this sector are paying at this level right now. Historical data suggests gaps in this range add two to four months to a search, largely spent finding the employers who do pay closer to this band.`;
+      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above where ${sec.name} is currently clearing. That's not a miscalibration on your part. It reflects that only a portion of employers in this sector are paying at this level right now. Historical data suggests gaps in this range add two to four months to a search, largely spent finding the employers who do pay closer to this band.`;
     } else if (personalGap <= 40) {
       gapSize = "Wide Gap"; gapColor = "#B5581E";
-      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above current clearing wages in ${sec.name}. This is a sector-wide pattern, not an individual one — ${sec.name} as a whole carries a ${Math.round(sectorGap)}% gap between prestige expectations and market reality, and yours sits ${relativePosition > 1 ? "somewhat above" : "close to"} that baseline. At this size, gaps typically take six to nine months to close, either through the market moving (see the sector trend below) or through finding the specific employers already paying nearer your target.`;
+      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above current clearing wages in ${sec.name}. This is a sector-wide pattern, not an individual one: ${sec.name} as a whole carries a ${Math.round(sectorGap)}% gap between prestige expectations and market reality, and yours sits ${relativePosition > 1 ? "somewhat above" : "close to"} that baseline. At this size, gaps typically take six to nine months to close, either through the market moving (see the sector trend below) or through finding the specific employers already paying nearer your target.`;
     } else {
       gapSize = "Severe Gap"; gapColor = C.brick;
-      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above what ${sec.name} is currently clearing. Fewer than 5% of roles in this sector pay at this level for your experience band right now — this is a structural feature of the sector, not a judgement on your qualifications. Worth weighing three paths: waiting out the gap if this sector's trend is closing, targeting the specific qualification tier or sub-field where the gap is narrowest, or looking at adjacent sectors where comparable skills currently clear closer to your expectation.`;
+      fallbackRecommendation = `Your expectation sits ${Math.round(personalGap)}% above what ${sec.name} is currently clearing. Fewer than 5% of roles in this sector pay at this level for your experience band right now. This is a structural feature of the sector, not a judgement on your qualifications. Worth weighing three paths: waiting out the gap if this sector's trend is closing, targeting the specific qualification tier or sub-field where the gap is narrowest, or looking at adjacent sectors where comparable skills currently clear closer to your expectation.`;
     }
 
     // "So what" — sector timing, best qualification tier, adjacent sector comparison
@@ -980,15 +980,15 @@ function PersonalAssessment() {
             <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 1, marginBottom: 16 }}>Your Measured Span</div>
             <Caliper clearing={result.adjustedClearing} reservation={result.expected} gap={result.personalGap} width={420} height={90} />
             <div style={{ display: "flex", justifyContent: "center", gap: 14, marginTop: 4, fontFamily: mono, fontSize: 9, letterSpacing: 0.4 }}>
-              <span style={{ color: C.forestDim }}>● clearing — observed baseline, experience-adjusted</span>
-              <span style={{ color: result.gapColor }}>● expectation — the figure you entered</span>
+              <span style={{ color: C.forestDim }}>● clearing: observed baseline, experience-adjusted</span>
+              <span style={{ color: result.gapColor }}>● expectation: the figure you entered</span>
             </div>
           </div>
           <div style={{ marginBottom: 28 }}>
             <Note text={result.recommendation} />
             {!generating && (
               <div style={{ fontFamily: mono, fontSize: 9, color: C.inkDim, marginTop: 8, letterSpacing: 0.4, textTransform: "uppercase" }}>
-                {liveGenerated ? "Generated live, reasoning over the data above" : "Static analysis — live generation unavailable in this context"}
+                {liveGenerated ? "Generated live, reasoning over the data above" : "Static analysis (live generation unavailable in this context)"}
               </div>
             )}
           </div>
@@ -1000,16 +1000,16 @@ function PersonalAssessment() {
             <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 16, padding: "14px 0", borderBottom: `1px solid ${C.rule}` }}>
               <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 0.8 }}>Sector Timing</div>
               <div style={{ fontSize: 13, color: C.inkSec, fontFamily: body, lineHeight: 1.6 }}>
-                {result.sectorTrend === "closing" && `${result.sectorName}'s gap has been closing over the last two years — clearing wages are actively catching up. Timing may work in your favor if you can wait.`}
-                {result.sectorTrend === "widening" && `${result.sectorName}'s gap has been widening. Waiting is less likely to close this gap on its own — the qualification tier and adjacent-sector options below may matter more here.`}
-                {result.sectorTrend === "stable" && `${result.sectorName}'s gap has held roughly steady. Neither waiting nor urgency changes your position much — the tier and sector comparisons below are the more useful levers.`}
+                {result.sectorTrend === "closing" && `${result.sectorName}'s gap has been closing over the last two years, and clearing wages are actively catching up. Timing may work in your favor if you can wait.`}
+                {result.sectorTrend === "widening" && `${result.sectorName}'s gap has been widening. Waiting is less likely to close this gap on its own, so the qualification tier and adjacent-sector options below may matter more here.`}
+                {result.sectorTrend === "stable" && `${result.sectorName}'s gap has held roughly steady. Neither waiting nor urgency changes your position much, so the tier and sector comparisons below are the more useful levers.`}
               </div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "140px 1fr", gap: 16, padding: "14px 0", borderBottom: `1px solid ${C.rule}` }}>
               <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 0.8 }}>Narrowest Tier</div>
               <div style={{ fontSize: 13, color: C.inkSec, fontFamily: body, lineHeight: 1.6 }}>
-                Within {result.sectorName}, <strong style={{ color: C.ink }}>{result.narrowestTier.degree}</strong> currently shows the narrowest gap in the sector, at {result.narrowestTier.gap}% — worth knowing if that qualification tier is within reach.
+                Within {result.sectorName}, <strong style={{ color: C.ink }}>{result.narrowestTier.degree}</strong> currently shows the narrowest gap in the sector, at {result.narrowestTier.gap}%. Worth knowing if that qualification tier is within reach.
               </div>
             </div>
 
@@ -1017,7 +1017,7 @@ function PersonalAssessment() {
               <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, textTransform: "uppercase", letterSpacing: 0.8 }}>Adjacent Sectors</div>
               <div>
                 <div style={{ fontSize: 13, color: C.inkSec, fontFamily: body, lineHeight: 1.6, marginBottom: 10 }}>
-                  Sectors currently clearing closest to expectations, for comparison — not a suggestion to switch:
+                  Sectors currently clearing closest to expectations, for comparison only, not a suggestion to switch:
                 </div>
                 <div style={{ display: "flex", gap: 20, flexWrap: "wrap" }}>
                   {result.otherSectors.map(s => (
@@ -1039,10 +1039,10 @@ function PersonalAssessment() {
 
 function Methodology() {
   const sections = [
-    { n: "01", title: "What Is the Reservation Gap?", content: "The Reservation Gap measures the percentage difference between the median salary graduates and job-seekers expect to accept — the reservation wage, inflated by prestige expectations we term Reservation Status — and the actual median salary at which employers and candidates transact, the market-clearing wage. A 0% gap means expectations match reality. Higher gaps indicate structural mispricing: people are holding out for salaries the market isn't offering at scale." },
-    { n: "02", title: "Core Theoretical Framework", content: "The model synthesizes three mechanisms. Reservation Status, analogous to reservation wage but prestige-based, draws on Akerlof and Kranton's identity economics (2000). Loss aversion applied to status — Kahneman and Tversky's prospect theory (1979) — predicts downward revisions in expected status feel disproportionately worse than equivalent gains, creating sticky expectations. Anomic Terror, grounded in Merton's strain theory (1938), describes the psychological distress produced when the gap between culturally prescribed goals and available means widens, which further rigidifies expectations." },
+    { n: "01", title: "What Is the Reservation Gap?", content: "The Reservation Gap measures the percentage difference between the median salary graduates and job-seekers expect to accept (the reservation wage, inflated by prestige expectations we term Reservation Status) and the actual median salary at which employers and candidates transact, the market-clearing wage. A 0% gap means expectations match reality. Higher gaps indicate structural mispricing: people are holding out for salaries the market isn't offering at scale." },
+    { n: "02", title: "Core Theoretical Framework", content: "The model synthesizes three mechanisms. Reservation Status, analogous to reservation wage but prestige-based, draws on Akerlof and Kranton's identity economics (2000). Loss aversion applied to status, drawing on Kahneman and Tversky's prospect theory (1979), predicts that downward revisions in expected status feel disproportionately worse than equivalent gains, creating sticky expectations. Anomic Terror, grounded in Merton's strain theory (1938), describes the psychological distress produced when the gap between culturally prescribed goals and available means widens, which further rigidifies expectations." },
     { n: "04", title: "Data Sources", content: "Market-clearing wage ranges are grounded in MOE Joint Graduate Employment Survey publications (2022–2025, covering NUS, NTU, SMU, SUTD, SIT, SUSS) and MOM Labour Force in Singapore Advance Release 2025, supplemented by MTI Economic Survey quarterly releases. Demand Index is computed from job posting volume on MyCareersFuture.sg relative to graduate pipeline size from MOE enrollment data. Underemployment figures come from MOM's Comprehensive Labour Force Survey. These sources anchor the clearing-wage side of every measurement in this tool." },
-    { n: "05", title: "What AI Does Here — and What It Doesn't", content: "AI never generates the gap scores, trend analysis, or gap-size tiers — those are derived from the model described above, not from a language model. What AI does generate is the narration layered on top of those numbers. Sector-level annotations (on the Ledger and Sector Detail pages) are pre-written, fixed text. The Personal Assessment page's paragraph is generated live: your inputs and the resulting gap, tier, sector trend, and comparison sectors are passed to a language model as fixed facts, and it writes a short paragraph reasoning over them — it cannot introduce a number that wasn't already computed. If live generation is unavailable, the tool falls back to a pre-written paragraph for your gap tier automatically. Either way, the underlying data and calculations are identical; only the wording differs." },
+    { n: "05", title: "What AI Does Here, and What It Doesn't", content: "AI never generates the gap scores, trend analysis, or gap-size tiers; those are derived from the model described above, not from a language model. What AI does generate is the narration layered on top of those numbers. Sector-level annotations (on the Ledger and Sector Detail pages) are pre-written, fixed text. The Personal Assessment page's paragraph is generated live: your inputs and the resulting gap, tier, sector trend, and comparison sectors are passed to a language model as fixed facts, and it writes a short paragraph reasoning over them. It cannot introduce a number that wasn't already computed. If live generation is unavailable, the tool falls back to a pre-written paragraph for your gap tier automatically. Either way, the underlying data and calculations are identical; only the wording differs." },
   ];
   return (
     <div>
@@ -1072,7 +1072,7 @@ function Methodology() {
         <div>
           <div style={{ fontFamily: serif, fontSize: 17, fontWeight: 600, color: C.ink, marginBottom: 10 }}>What's Observed vs. What's Modeled</div>
           <div style={{ fontSize: 13.5, color: C.inkSec, lineHeight: 1.75, fontFamily: body, maxWidth: 640 }}>
-            This is the distinction to hold onto when reading any number on this site. <strong style={{ color: C.ink }}>Clearing wages</strong> are grounded directly in published MOE and MOM ranges for each sector and qualification tier. <strong style={{ color: C.ink }}>Reservation wages</strong> — and therefore every gap percentage, every quarterly trend line, and every figure labeled "reservation" or "expectation" — are <em>modeled estimates</em>, not observed data. No Singapore agency publishes a reservation wage; it isn't a quantity anyone surveys directly. This tool calibrates it from the theoretical framework above (prestige premium, status loss aversion, sector demand asymmetry) applied to observed clearing wages and qualitative signals from graduate sentiment research. The quarterly historical series is a smoothed reconstruction consistent with that framework, not a quarter-by-quarter data pull. Treat every reservation-wage figure and gap percentage in this tool as an illustrative estimate calibrated to a published academic framework — useful for seeing the shape and direction of the mispricing, not as a precise, agency-reported number.
+            This is the distinction to hold onto when reading any number on this site. <strong style={{ color: C.ink }}>Clearing wages</strong> are grounded directly in published MOE and MOM ranges for each sector and qualification tier. <strong style={{ color: C.ink }}>Reservation wages</strong>, and therefore every gap percentage, every quarterly trend line, and every figure labeled "reservation" or "expectation," are <em>modeled estimates</em>, not observed data. No Singapore agency publishes a reservation wage; it isn't a quantity anyone surveys directly. This tool calibrates it from the theoretical framework above (prestige premium, status loss aversion, sector demand asymmetry) applied to observed clearing wages and qualitative signals from graduate sentiment research. The quarterly historical series is a smoothed reconstruction consistent with that framework, not a quarter-by-quarter data pull. Treat every reservation-wage figure and gap percentage in this tool as an illustrative estimate calibrated to a published academic framework: useful for seeing the shape and direction of the mispricing, not as a precise, agency-reported number.
           </div>
         </div>
       </div>
