@@ -888,7 +888,16 @@ function PersonalAssessment() {
         }),
       });
 
-      if (!response.ok) throw new Error(`Request failed with status ${response.status}`);
+      if (!response.ok) {
+        let detail = "";
+        try {
+          const errBody = await response.json();
+          detail = errBody?.error || "";
+        } catch {
+          // response wasn't JSON — ignore, we still have the status code
+        }
+        throw new Error(`Live generation request failed (${response.status})${detail ? `: ${detail}` : ""}`);
+      }
 
       const data = await response.json();
       const liveText = (data.text || "").trim();
@@ -896,10 +905,15 @@ function PersonalAssessment() {
       if (liveText) {
         setResult({ ...baseResult, recommendation: liveText });
         setLiveGenerated(true);
+      } else {
+        console.warn("Live generation returned no text; falling back to static paragraph.");
       }
     } catch (err) {
-      // Live generation unavailable (e.g. no /api route present, or the Gemini call failed) —
-      // the fallback text set above stays in place, so the tool keeps working either way.
+      // Live generation unavailable — the fallback text set above stays in place,
+      // so the tool keeps working either way. Logged so it's actually diagnosable:
+      // open the browser console to see the real reason (commonly a missing
+      // GEMINI_API_KEY environment variable in the Vercel project settings).
+      console.error("Live analysis generation failed, using static fallback:", err.message);
     } finally {
       setGenerating(false);
     }
@@ -1120,10 +1134,18 @@ export default function App() {
     <div style={{
       minHeight: "100vh", background: C.paper, fontFamily: body, color: C.ink,
       WebkitFontSmoothing: "antialiased", overflowX: "hidden", width: "100%",
+      display: "flex", flexDirection: "column", alignItems: "center",
       opacity: appVisible ? 1 : 0, transform: appVisible ? "translateY(0)" : "translateY(12px)",
       transition: "opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)",
     }}>
       <style>{`
+        html, body {
+          margin: 0;
+          padding: 0;
+          width: 100%;
+          overflow-x: hidden;
+          scrollbar-gutter: stable;
+        }
         *, *::before, *::after {
           box-sizing: border-box;
         }
@@ -1141,8 +1163,8 @@ export default function App() {
           min-width: 620px;
         }
       `}</style>
-      <div style={{ height: 4, background: C.brick }} />
-      <div style={{ padding: "22px 32px 0", maxWidth: 920, margin: "0 auto" }}>
+      <div style={{ height: 4, background: C.brick, width: "100%" }} />
+      <div style={{ padding: "22px 32px 0", maxWidth: 920, width: "100%" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", paddingBottom: 16 }}>
           <div>
             <div style={{ fontFamily: serif, fontWeight: 700, fontSize: 26, letterSpacing: -0.5, color: C.ink }}>Reservation Status</div>
@@ -1157,7 +1179,7 @@ export default function App() {
           </div>
         </div>
       </div>
-      <div style={{ borderTop: `1px solid ${C.ink}`, borderBottom: `1px solid ${C.rule}`, maxWidth: 920, margin: "0 auto" }}>
+      <div style={{ borderTop: `1px solid ${C.ink}`, borderBottom: `1px solid ${C.rule}`, maxWidth: 920, width: "100%" }}>
         <div style={{ display: "flex", padding: "0 32px" }}>
           {tabs.map(t => {
             const active = tab === t.id || (tab === "sector" && t.id === "dashboard");
@@ -1179,13 +1201,13 @@ export default function App() {
           })}
         </div>
       </div>
-      <div key={viewKey} style={{ maxWidth: 920, margin: "0 auto", padding: "32px 32px 64px", animation: "viewEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both" }}>
+      <div key={viewKey} style={{ maxWidth: 920, width: "100%", padding: "32px 32px 64px", animation: "viewEnter 0.5s cubic-bezier(0.22, 1, 0.36, 1) both" }}>
         {tab === "dashboard" && <Dashboard onSelectSector={handleSelectSector} />}
         {tab === "sector" && selectedSector && <SectorDetail sector={selectedSector} onBack={() => setTab("dashboard")} />}
         {tab === "personal" && <PersonalAssessment />}
         {tab === "methodology" && <Methodology />}
       </div>
-      <div style={{ borderTop: `1px solid ${C.ink}`, padding: "18px 32px", maxWidth: 920, margin: "0 auto", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
+      <div style={{ borderTop: `1px solid ${C.ink}`, padding: "18px 32px", maxWidth: 920, width: "100%", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
         <div style={{ fontSize: 10.5, color: C.inkDim, fontFamily: mono }}>MOE GES 2022–2025 · MOM Labour Force 2025 · MTI Economic Survey · MyCareersFuture.sg</div>
         <div style={{ fontSize: 10.5, color: C.inkDim, fontFamily: mono }}>Reservation wages are modeled estimates, not observed data · AI annotations are explanatory, not advisory</div>
       </div>
