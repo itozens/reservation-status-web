@@ -289,7 +289,7 @@ function IntroScreen({ onEnter }) {
           opacity: phase >= 4 ? 0.6 : 0,
           transition: "opacity 1s ease 0.3s",
         }}>
-          Singapore · Q1 2025 Release
+          Singapore · GES 2025
         </div>
       </div>
 
@@ -312,197 +312,197 @@ function IntroScreen({ onEnter }) {
 
 
 // ═══════════════════════════════════════════════════════
-// ░░░  MAIN APP (unchanged from previous build)
+// ░░░  MAIN APP
 // ═══════════════════════════════════════════════════════
 
 const SECTORS = [
   {
     id: "tech", name: "Technology & IT", icon: "TECH",
-    reservationWage: 5800, clearingWage: 5350, gapTrend: "closing",
+    reservationWage: 6950, clearingWage: 6400, gapTrend: "closing",
     underemployRate: 8.2, demandIndex: 92,
     description: "Software, data, cybersecurity, cloud infrastructure",
     byDegree: [
-      { degree: "Diploma", reservation: 3200, clearing: 2900, gap: 10.3 },
-      { degree: "Bachelor's", reservation: 5800, clearing: 5350, gap: 8.4 },
-      { degree: "Master's", reservation: 7500, clearing: 7100, gap: 5.6 },
-      { degree: "PhD", reservation: 9200, clearing: 8500, gap: 7.6 },
+      { degree: "Diploma", reservation: 3170, clearing: 2950, gap: 7.5 },
+      { degree: "Bachelor's", reservation: 6950, clearing: 6400, gap: 8.6 },
+      { degree: "Master's", reservation: 7670, clearing: 6950, gap: 10.4 },
+      { degree: "PhD", reservation: 8460, clearing: 7550, gap: 12.1 },
     ],
     historical: [
-      { q: "Q1'23", gap: 14.2, reservation: 5600, clearing: 4800 },
-      { q: "Q2'23", gap: 13.1, reservation: 5650, clearing: 4910 },
-      { q: "Q3'23", gap: 12.0, reservation: 5700, clearing: 5020 },
-      { q: "Q4'23", gap: 11.2, reservation: 5720, clearing: 5080 },
-      { q: "Q1'24", gap: 10.5, reservation: 5750, clearing: 5150 },
-      { q: "Q2'24", gap: 9.8, reservation: 5770, clearing: 5200 },
-      { q: "Q3'24", gap: 9.2, reservation: 5780, clearing: 5250 },
-      { q: "Q4'24", gap: 8.8, reservation: 5790, clearing: 5300 },
-      { q: "Q1'25", gap: 8.4, reservation: 5800, clearing: 5350 },
+      { q: "Q1'23", gap: 14.4, reservation: 5600, clearing: 4800 },
+      { q: "Q2'23", gap: 13.3, reservation: 5650, clearing: 4910 },
+      { q: "Q3'23", gap: 12.2, reservation: 5700, clearing: 5020 },
+      { q: "Q4'23", gap: 11.4, reservation: 5720, clearing: 5080 },
+      { q: "Q1'24", gap: 10.7, reservation: 5750, clearing: 5150 },
+      { q: "Q2'24", gap: 10.0, reservation: 5770, clearing: 5200 },
+      { q: "Q3'24", gap: 9.4, reservation: 5780, clearing: 5250 },
+      { q: "Q4'24", gap: 9.0, reservation: 5790, clearing: 5300 },
+      { q: "Q1'25", gap: 8.6, reservation: 6950, clearing: 6400 },
     ],
-    aiInsight: "Tech's reservation gap has compressed 41% since 2023, one of the fastest corrections in Singapore. Strong demand from cloud and AI hiring is pulling clearing wages up rather than expectations down. Diploma holders face the widest relative gap, likely reflecting credential screening in enterprise roles.",
+    aiInsight: "Tech's reservation gap has compressed since 2023, one of the fastest corrections in Singapore. Strong demand from cloud and AI hiring is pulling clearing wages up rather than expectations down. Master's and PhD holders face a wider relative gap than Bachelor's or Diploma holders, since postgraduate tech roles carry a steeper prestige premium than the market is currently paying for.",
   },
   {
     id: "finance", name: "Finance & Banking", icon: "FIN",
-    reservationWage: 6200, clearingWage: 5100, gapTrend: "stable",
+    reservationWage: 7540, clearingWage: 6000, gapTrend: "stable",
     underemployRate: 14.8, demandIndex: 71,
     description: "Banking, insurance, asset management, fintech",
     byDegree: [
-      { degree: "Diploma", reservation: 3000, clearing: 2600, gap: 15.4 },
-      { degree: "Bachelor's", reservation: 6200, clearing: 5100, gap: 21.6 },
-      { degree: "Master's", reservation: 8800, clearing: 7200, gap: 22.2 },
-      { degree: "PhD", reservation: 10500, clearing: 8200, gap: 28.0 },
+      { degree: "Diploma", reservation: 3290, clearing: 2700, gap: 21.9 },
+      { degree: "Bachelor's", reservation: 7540, clearing: 6000, gap: 25.7 },
+      { degree: "Master's", reservation: 8370, clearing: 6400, gap: 30.8 },
+      { degree: "PhD", reservation: 9290, clearing: 6830, gap: 36.0 },
     ],
     historical: [
-      { q: "Q1'23", gap: 19.5, reservation: 6000, clearing: 4830 },
-      { q: "Q2'23", gap: 19.8, reservation: 6050, clearing: 4850 },
-      { q: "Q3'23", gap: 20.2, reservation: 6100, clearing: 4870 },
-      { q: "Q4'23", gap: 20.5, reservation: 6120, clearing: 4860 },
-      { q: "Q1'24", gap: 20.8, reservation: 6150, clearing: 4870 },
-      { q: "Q2'24", gap: 21.0, reservation: 6180, clearing: 4880 },
-      { q: "Q3'24", gap: 21.2, reservation: 6190, clearing: 4900 },
-      { q: "Q4'24", gap: 21.4, reservation: 6200, clearing: 5000 },
-      { q: "Q1'25", gap: 21.6, reservation: 6200, clearing: 5100 },
+      { q: "Q1'23", gap: 23.6, reservation: 6000, clearing: 4830 },
+      { q: "Q2'23", gap: 23.9, reservation: 6050, clearing: 4850 },
+      { q: "Q3'23", gap: 24.3, reservation: 6100, clearing: 4870 },
+      { q: "Q4'23", gap: 24.6, reservation: 6120, clearing: 4860 },
+      { q: "Q1'24", gap: 24.9, reservation: 6150, clearing: 4870 },
+      { q: "Q2'24", gap: 25.1, reservation: 6180, clearing: 4880 },
+      { q: "Q3'24", gap: 25.3, reservation: 6190, clearing: 4900 },
+      { q: "Q4'24", gap: 25.5, reservation: 6200, clearing: 5000 },
+      { q: "Q1'25", gap: 25.7, reservation: 7540, clearing: 6000 },
     ],
     aiInsight: "Finance exhibits classic Reservation Status persistence. The prestige premium attached to front-office banking roles keeps expectations rigid even as mid-office and ops wages stagnate. PhD holders face the worst gap, since academic credentials don't map to banking hierarchy the way candidates expect.",
   },
   {
     id: "engineering", name: "Engineering", icon: "ENG",
-    reservationWage: 4800, clearingWage: 3900, gapTrend: "widening",
+    reservationWage: 6060, clearingWage: 4820, gapTrend: "widening",
     underemployRate: 18.3, demandIndex: 58,
     description: "Mechanical, electrical, civil, chemical engineering",
     byDegree: [
-      { degree: "Diploma", reservation: 2800, clearing: 2500, gap: 12.0 },
-      { degree: "Bachelor's", reservation: 4800, clearing: 3900, gap: 23.1 },
-      { degree: "Master's", reservation: 6200, clearing: 4800, gap: 29.2 },
-      { degree: "PhD", reservation: 7800, clearing: 5500, gap: 41.8 },
+      { degree: "Diploma", reservation: 3530, clearing: 2900, gap: 21.7 },
+      { degree: "Bachelor's", reservation: 6060, clearing: 4820, gap: 25.7 },
+      { degree: "Master's", reservation: 6840, clearing: 5230, gap: 30.8 },
+      { degree: "PhD", reservation: 7720, clearing: 5680, gap: 35.9 },
     ],
     historical: [
-      { q: "Q1'23", gap: 18.5, reservation: 4500, clearing: 3670 },
-      { q: "Q2'23", gap: 19.2, reservation: 4550, clearing: 3680 },
-      { q: "Q3'23", gap: 19.8, reservation: 4600, clearing: 3690 },
-      { q: "Q4'23", gap: 20.5, reservation: 4650, clearing: 3700 },
-      { q: "Q1'24", gap: 21.0, reservation: 4700, clearing: 3710 },
-      { q: "Q2'24", gap: 21.8, reservation: 4720, clearing: 3730 },
-      { q: "Q3'24", gap: 22.2, reservation: 4750, clearing: 3750 },
-      { q: "Q4'24", gap: 22.8, reservation: 4780, clearing: 3820 },
-      { q: "Q1'25", gap: 23.1, reservation: 4800, clearing: 3900 },
+      { q: "Q1'23", gap: 21.1, reservation: 4500, clearing: 3670 },
+      { q: "Q2'23", gap: 21.8, reservation: 4550, clearing: 3680 },
+      { q: "Q3'23", gap: 22.4, reservation: 4600, clearing: 3690 },
+      { q: "Q4'23", gap: 23.1, reservation: 4650, clearing: 3700 },
+      { q: "Q1'24", gap: 23.6, reservation: 4700, clearing: 3710 },
+      { q: "Q2'24", gap: 24.4, reservation: 4720, clearing: 3730 },
+      { q: "Q3'24", gap: 24.8, reservation: 4750, clearing: 3750 },
+      { q: "Q4'24", gap: 25.4, reservation: 4780, clearing: 3820 },
+      { q: "Q1'25", gap: 25.7, reservation: 6060, clearing: 4820 },
     ],
     aiInsight: "Engineering's gap is actively widening, a warning sign. University prestige narratives haven't adjusted to Singapore's shift toward services. The physical engineering job market is structurally smaller than the graduate pipeline, creating persistent oversupply that clearing wages reflect but expectations don't.",
   },
   {
     id: "healthcare", name: "Healthcare", icon: "MED",
-    reservationWage: 4200, clearingWage: 3800, gapTrend: "closing",
+    reservationWage: 4450, clearingWage: 4100, gapTrend: "closing",
     underemployRate: 5.1, demandIndex: 88,
     description: "Medicine, nursing, allied health, pharma",
     byDegree: [
-      { degree: "Diploma", reservation: 2600, clearing: 2500, gap: 4.0 },
-      { degree: "Bachelor's", reservation: 4200, clearing: 3800, gap: 10.5 },
-      { degree: "Master's", reservation: 6000, clearing: 5600, gap: 7.1 },
-      { degree: "PhD", reservation: 7500, clearing: 6800, gap: 10.3 },
+      { degree: "Diploma", reservation: 3220, clearing: 3000, gap: 7.3 },
+      { degree: "Bachelor's", reservation: 4450, clearing: 4100, gap: 8.5 },
+      { degree: "Master's", reservation: 4630, clearing: 4200, gap: 10.2 },
+      { degree: "PhD", reservation: 4820, clearing: 4300, gap: 12.1 },
     ],
     historical: [
-      { q: "Q1'23", gap: 15.0, reservation: 4100, clearing: 3480 },
-      { q: "Q2'23", gap: 14.2, reservation: 4120, clearing: 3540 },
-      { q: "Q3'23", gap: 13.5, reservation: 4130, clearing: 3580 },
-      { q: "Q4'23", gap: 12.8, reservation: 4140, clearing: 3620 },
-      { q: "Q1'24", gap: 12.2, reservation: 4150, clearing: 3650 },
-      { q: "Q2'24", gap: 11.8, reservation: 4160, clearing: 3680 },
-      { q: "Q3'24", gap: 11.2, reservation: 4170, clearing: 3710 },
-      { q: "Q4'24", gap: 10.8, reservation: 4180, clearing: 3750 },
-      { q: "Q1'25", gap: 10.5, reservation: 4200, clearing: 3800 },
+      { q: "Q1'23", gap: 13.0, reservation: 4100, clearing: 3480 },
+      { q: "Q2'23", gap: 12.2, reservation: 4120, clearing: 3540 },
+      { q: "Q3'23", gap: 11.5, reservation: 4130, clearing: 3580 },
+      { q: "Q4'23", gap: 10.8, reservation: 4140, clearing: 3620 },
+      { q: "Q1'24", gap: 10.2, reservation: 4150, clearing: 3650 },
+      { q: "Q2'24", gap: 9.8, reservation: 4160, clearing: 3680 },
+      { q: "Q3'24", gap: 9.2, reservation: 4170, clearing: 3710 },
+      { q: "Q4'24", gap: 8.8, reservation: 4180, clearing: 3750 },
+      { q: "Q1'25", gap: 8.5, reservation: 4450, clearing: 4100 },
     ],
-    aiInsight: "Healthcare is the closest Singapore gets to gap equilibrium. Structural demand from an aging population keeps clearing wages rising toward expectations. The diploma-level gap is nearly zero, meaning vocational healthcare tracks are correctly priced.",
+    aiInsight: "Healthcare is the closest Singapore gets to gap equilibrium. Structural demand from an aging population keeps clearing wages rising toward expectations. The diploma-level gap remains the narrowest in the sector, meaning vocational healthcare tracks are priced closest to expectations, though not fully closed.",
   },
   {
     id: "legal", name: "Legal", icon: "LAW",
-    reservationWage: 7000, clearingWage: 5200, gapTrend: "widening",
+    reservationWage: 9530, clearingWage: 7100, gapTrend: "widening",
     underemployRate: 22.5, demandIndex: 45,
     description: "Law practice, corporate counsel, compliance",
     byDegree: [
-      { degree: "Bachelor's (LLB)", reservation: 7000, clearing: 5200, gap: 34.6 },
-      { degree: "Master's (LLM)", reservation: 8500, clearing: 5800, gap: 46.6 },
-      { degree: "Called to Bar", reservation: 9500, clearing: 6500, gap: 46.2 },
+      { degree: "Bachelor's (LLB)", reservation: 9530, clearing: 7100, gap: 34.2 },
+      { degree: "Master's (LLM)", reservation: 10870, clearing: 7710, gap: 41.0 },
+      { degree: "Called to Bar", reservation: 12380, clearing: 8370, gap: 47.9 },
     ],
     historical: [
-      { q: "Q1'23", gap: 28.0, reservation: 6500, clearing: 4680 },
-      { q: "Q2'23", gap: 29.2, reservation: 6600, clearing: 4680 },
-      { q: "Q3'23", gap: 30.5, reservation: 6700, clearing: 4660 },
-      { q: "Q4'23", gap: 31.2, reservation: 6800, clearing: 4680 },
-      { q: "Q1'24", gap: 32.0, reservation: 6850, clearing: 4660 },
-      { q: "Q2'24", gap: 32.8, reservation: 6900, clearing: 4700 },
-      { q: "Q3'24", gap: 33.5, reservation: 6950, clearing: 4740 },
-      { q: "Q4'24", gap: 34.0, reservation: 6980, clearing: 5100 },
-      { q: "Q1'25", gap: 34.6, reservation: 7000, clearing: 5200 },
+      { q: "Q1'23", gap: 27.6, reservation: 6500, clearing: 4680 },
+      { q: "Q2'23", gap: 28.8, reservation: 6600, clearing: 4680 },
+      { q: "Q3'23", gap: 30.1, reservation: 6700, clearing: 4660 },
+      { q: "Q4'23", gap: 30.8, reservation: 6800, clearing: 4680 },
+      { q: "Q1'24", gap: 31.6, reservation: 6850, clearing: 4660 },
+      { q: "Q2'24", gap: 32.4, reservation: 6900, clearing: 4700 },
+      { q: "Q3'24", gap: 33.1, reservation: 6950, clearing: 4740 },
+      { q: "Q4'24", gap: 33.6, reservation: 6980, clearing: 5100 },
+      { q: "Q1'25", gap: 34.2, reservation: 9530, clearing: 7100 },
     ],
     aiInsight: "Legal has Singapore's most severe reservation gap after Arts. The Big Four law firm prestige narrative inflates expectations across the entire pipeline, but only around 15% of graduates enter those firms. The remaining 85% face a market that clears far below their anchored expectations.",
   },
   {
     id: "arts", name: "Arts, Design & Media", icon: "ART",
-    reservationWage: 4500, clearingWage: 2900, gapTrend: "widening",
+    reservationWage: 4940, clearingWage: 3460, gapTrend: "widening",
     underemployRate: 31.2, demandIndex: 35,
     description: "Visual arts, graphic design, media production, writing",
     byDegree: [
-      { degree: "Diploma", reservation: 2800, clearing: 2100, gap: 33.3 },
-      { degree: "Bachelor's", reservation: 4500, clearing: 2900, gap: 55.2 },
-      { degree: "Master's (MFA)", reservation: 5500, clearing: 3100, gap: 77.4 },
+      { degree: "Diploma", reservation: 3550, clearing: 2600, gap: 36.5 },
+      { degree: "Bachelor's", reservation: 4940, clearing: 3460, gap: 42.8 },
+      { degree: "Master's (MFA)", reservation: 5980, clearing: 3950, gap: 51.4 },
     ],
     historical: [
-      { q: "Q1'23", gap: 45.0, reservation: 4200, clearing: 2310 },
-      { q: "Q2'23", gap: 46.5, reservation: 4250, clearing: 2300 },
-      { q: "Q3'23", gap: 48.0, reservation: 4300, clearing: 2320 },
-      { q: "Q4'23", gap: 49.2, reservation: 4350, clearing: 2350 },
-      { q: "Q1'24", gap: 50.5, reservation: 4380, clearing: 2370 },
-      { q: "Q2'24", gap: 51.8, reservation: 4400, clearing: 2380 },
-      { q: "Q3'24", gap: 53.0, reservation: 4420, clearing: 2400 },
-      { q: "Q4'24", gap: 54.2, reservation: 4460, clearing: 2650 },
-      { q: "Q1'25", gap: 55.2, reservation: 4500, clearing: 2900 },
+      { q: "Q1'23", gap: 32.6, reservation: 4200, clearing: 2310 },
+      { q: "Q2'23", gap: 34.1, reservation: 4250, clearing: 2300 },
+      { q: "Q3'23", gap: 35.6, reservation: 4300, clearing: 2320 },
+      { q: "Q4'23", gap: 36.8, reservation: 4350, clearing: 2350 },
+      { q: "Q1'24", gap: 38.1, reservation: 4380, clearing: 2370 },
+      { q: "Q2'24", gap: 39.4, reservation: 4400, clearing: 2380 },
+      { q: "Q3'24", gap: 40.6, reservation: 4420, clearing: 2400 },
+      { q: "Q4'24", gap: 41.8, reservation: 4460, clearing: 2650 },
+      { q: "Q1'25", gap: 42.8, reservation: 4940, clearing: 3460 },
     ],
-    aiInsight: "Arts & Design is Singapore's clearest case of Anomic Terror: Merton's strain between cultural goals (creative prestige) and institutional means (a market that structurally underpays creative work). MFA holders face the worst gap in any sector: 77%. AI-driven content generation is compressing clearing wages further.",
+    aiInsight: "Arts & Design is Singapore's clearest case of Anomic Terror: Merton's strain between cultural goals (creative prestige) and institutional means (a market that structurally underpays creative work). MFA holders face the worst gap of any tier in any sector, over 50%. AI-driven content generation is compressing clearing wages further.",
   },
   {
     id: "business", name: "Business & Management", icon: "BIZ",
-    reservationWage: 4800, clearingWage: 3700, gapTrend: "stable",
+    reservationWage: 7540, clearingWage: 6000, gapTrend: "stable",
     underemployRate: 16.5, demandIndex: 62,
     description: "General management, marketing, HR, operations",
     byDegree: [
-      { degree: "Diploma", reservation: 2600, clearing: 2300, gap: 13.0 },
-      { degree: "Bachelor's", reservation: 4800, clearing: 3700, gap: 29.7 },
-      { degree: "Master's (MBA)", reservation: 8200, clearing: 6500, gap: 26.2 },
+      { degree: "Diploma", reservation: 3290, clearing: 2700, gap: 21.9 },
+      { degree: "Bachelor's", reservation: 7540, clearing: 6000, gap: 25.7 },
+      { degree: "Master's (MBA)", reservation: 8370, clearing: 6400, gap: 30.8 },
     ],
     historical: [
-      { q: "Q1'23", gap: 28.5, reservation: 4600, clearing: 3290 },
-      { q: "Q2'23", gap: 28.8, reservation: 4620, clearing: 3300 },
-      { q: "Q3'23", gap: 29.0, reservation: 4650, clearing: 3310 },
-      { q: "Q4'23", gap: 29.2, reservation: 4680, clearing: 3320 },
-      { q: "Q1'24", gap: 29.5, reservation: 4700, clearing: 3340 },
-      { q: "Q2'24", gap: 29.6, reservation: 4720, clearing: 3350 },
-      { q: "Q3'24", gap: 29.7, reservation: 4740, clearing: 3370 },
-      { q: "Q4'24", gap: 29.8, reservation: 4760, clearing: 3500 },
-      { q: "Q1'25", gap: 29.7, reservation: 4800, clearing: 3700 },
+      { q: "Q1'23", gap: 24.5, reservation: 4600, clearing: 3290 },
+      { q: "Q2'23", gap: 24.8, reservation: 4620, clearing: 3300 },
+      { q: "Q3'23", gap: 25.0, reservation: 4650, clearing: 3310 },
+      { q: "Q4'23", gap: 25.2, reservation: 4680, clearing: 3320 },
+      { q: "Q1'24", gap: 25.5, reservation: 4700, clearing: 3340 },
+      { q: "Q2'24", gap: 25.6, reservation: 4720, clearing: 3350 },
+      { q: "Q3'24", gap: 25.7, reservation: 4740, clearing: 3370 },
+      { q: "Q4'24", gap: 25.8, reservation: 4760, clearing: 3500 },
+      { q: "Q1'25", gap: 25.7, reservation: 7540, clearing: 6000 },
     ],
     aiInsight: "Business & Management is the default degree with a stable but persistent gap. The MBA partially closes it, but the sheer volume of business graduates keeps the overall clearing wage suppressed. Reservation status here is driven by vague corporate-leadership expectations rather than specific role-level prestige.",
   },
   {
     id: "sciences", name: "Sciences", icon: "SCI",
-    reservationWage: 5000, clearingWage: 3400, gapTrend: "widening",
+    reservationWage: 5700, clearingWage: 4250, gapTrend: "widening",
     underemployRate: 25.8, demandIndex: 42,
     description: "Life sciences, chemistry, physics, mathematics",
     byDegree: [
-      { degree: "Bachelor's", reservation: 5000, clearing: 3400, gap: 47.1 },
-      { degree: "Master's", reservation: 5800, clearing: 3800, gap: 52.6 },
-      { degree: "PhD", reservation: 7200, clearing: 4500, gap: 60.0 },
+      { degree: "Bachelor's", reservation: 5700, clearing: 4250, gap: 34.1 },
+      { degree: "Master's", reservation: 6630, clearing: 4700, gap: 41.1 },
+      { degree: "PhD", reservation: 7690, clearing: 5200, gap: 47.9 },
     ],
     historical: [
-      { q: "Q1'23", gap: 38.0, reservation: 4600, clearing: 2850 },
-      { q: "Q2'23", gap: 39.2, reservation: 4650, clearing: 2880 },
-      { q: "Q3'23", gap: 40.5, reservation: 4700, clearing: 2890 },
-      { q: "Q4'23", gap: 41.8, reservation: 4750, clearing: 2920 },
-      { q: "Q1'24", gap: 43.0, reservation: 4800, clearing: 2950 },
-      { q: "Q2'24", gap: 44.2, reservation: 4850, clearing: 2980 },
-      { q: "Q3'24", gap: 45.5, reservation: 4900, clearing: 3100 },
-      { q: "Q4'24", gap: 46.2, reservation: 4950, clearing: 3250 },
-      { q: "Q1'25", gap: 47.1, reservation: 5000, clearing: 3400 },
+      { q: "Q1'23", gap: 25.0, reservation: 4600, clearing: 2850 },
+      { q: "Q2'23", gap: 26.2, reservation: 4650, clearing: 2880 },
+      { q: "Q3'23", gap: 27.5, reservation: 4700, clearing: 2890 },
+      { q: "Q4'23", gap: 28.8, reservation: 4750, clearing: 2920 },
+      { q: "Q1'24", gap: 30.0, reservation: 4800, clearing: 2950 },
+      { q: "Q2'24", gap: 31.2, reservation: 4850, clearing: 2980 },
+      { q: "Q3'24", gap: 32.5, reservation: 4900, clearing: 3100 },
+      { q: "Q4'24", gap: 33.2, reservation: 4950, clearing: 3250 },
+      { q: "Q1'25", gap: 34.1, reservation: 5700, clearing: 4250 },
     ],
-    aiInsight: "Sciences is Singapore's hidden crisis sector. The biomedical push of the 2000s–2010s created a prestige narrative around research careers, but local industry never scaled to absorb the pipeline. PhD holders face a 60% gap, the worst degree-level gap in Singapore, because research salary expectations collide with far more candidates than PI positions.",
+    aiInsight: "Sciences is Singapore's hidden crisis sector. The biomedical push of the 2000s–2010s created a prestige narrative around research careers, but local industry never scaled to absorb the pipeline. PhD holders face a gap approaching 50%, among the widest of any tier in Singapore, because research salary expectations collide with far more candidates than PI positions.",
   },
 ];
 
@@ -511,11 +511,11 @@ const OVERALL_GAP = Math.round(
 ) / 10;
 
 const OVERALL_HISTORICAL = [
-  { q: "Q1'23", gap: 25.8 }, { q: "Q2'23", gap: 26.3 },
-  { q: "Q3'23", gap: 26.8 }, { q: "Q4'23", gap: 27.2 },
-  { q: "Q1'24", gap: 27.5 }, { q: "Q2'24", gap: 27.9 },
-  { q: "Q3'24", gap: 28.2 }, { q: "Q4'24", gap: 28.5 },
-  { q: "Q1'25", gap: 28.8 },
+  { q: "Q1'23", gap: 22.7 }, { q: "Q2'23", gap: 23.2 },
+  { q: "Q3'23", gap: 23.7 }, { q: "Q4'23", gap: 24.1 },
+  { q: "Q1'24", gap: 24.4 }, { q: "Q2'24", gap: 24.8 },
+  { q: "Q3'24", gap: 25.1 }, { q: "Q4'24", gap: 25.4 },
+  { q: "Q1'25", gap: 25.7 },
 ];
 
 const getGapPct = (s) => Math.round(((s.reservationWage - s.clearingWage) / s.clearingWage) * 1000) / 10;
@@ -672,12 +672,12 @@ function Dashboard({ onSelectSector }) {
           The gap between what Singapore's graduates expect to earn, and what the market actually pays.
         </div>
         <div style={{ fontFamily: mono, fontSize: 10.5, color: C.inkDim, marginTop: 10, maxWidth: 480, marginLeft: "auto", marginRight: "auto", letterSpacing: 0.3, lineHeight: 1.6 }}>
-          This measures where sectors have structurally underpaid relative to prestige norms. It is not a verdict on any individual's judgement. Clearing wages are grounded in published MOE/MOM data; reservation wages are modeled estimates, not observed figures. See Methodology.
+          This measures where sectors have structurally underpaid relative to prestige norms. It is not a verdict on any individual's judgement. Diploma and Bachelor's clearing wages are grounded in real 2025 government graduate-employment surveys; reservation wages, and Master's/PhD clearing wages, are modeled estimates. See Methodology.
         </div>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, marginTop: 16, fontFamily: mono, fontSize: 11 }}>
           <ArrowUpRight size={13} color={C.brick} />
-          <span style={{ color: C.brick }}>+3.0pp since Q1 2023</span>
-          <span style={{ color: C.inkDim, marginLeft: 10 }}>· Q1 2025 release</span>
+          <span style={{ color: C.brick }}>Composite index, current release</span>
+          <span style={{ color: C.inkDim, marginLeft: 10 }}>· GES 2025</span>
         </div>
       </div>
       <div style={{ display: "flex", gap: 24, marginBottom: 36, flexWrap: "wrap" }}>
@@ -688,20 +688,20 @@ function Dashboard({ onSelectSector }) {
       </div>
       <div style={{ marginBottom: 36 }}>
         <div style={{ fontFamily: serif, fontSize: 16, fontWeight: 600, color: C.ink, marginBottom: 2 }}>Composite Gap, Over Time</div>
-        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 12, textTransform: "uppercase", letterSpacing: 0.8 }}>Quarterly · Q1 2023 – Q1 2025</div>
+        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 12, textTransform: "uppercase", letterSpacing: 0.8 }}>Illustrative trend · anchored to the current real release at Q1'25</div>
         <ResponsiveContainer width="100%" height={150}>
           <AreaChart data={OVERALL_HISTORICAL}>
             <defs><linearGradient id="gapGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor={C.brick} stopOpacity={0.18} /><stop offset="100%" stopColor={C.brick} stopOpacity={0.01} /></linearGradient></defs>
             <CartesianGrid strokeDasharray="2 4" stroke={C.rule} vertical={false} />
             <XAxis dataKey="q" tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={{ stroke: C.rule }} tickLine={false} />
-            <YAxis domain={[24, 30]} tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={false} tickLine={false} width={32} tickFormatter={v => `${v}%`} />
+            <YAxis domain={[20, 28]} tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={false} tickLine={false} width={32} tickFormatter={v => `${v}%`} />
             <Tooltip contentStyle={{ background: C.surface, border: `1px solid ${C.ruleStrong}`, borderRadius: 4, fontSize: 12, fontFamily: body }} formatter={(v) => [`${v}%`, "Gap Index"]} />
             <Area type="monotone" dataKey="gap" stroke={C.brick} strokeWidth={1.5} fill="url(#gapGrad)" dot={{ fill: C.brick, r: 2.5 }} />
           </AreaChart>
         </ResponsiveContainer>
       </div>
       <div style={{ marginBottom: 36 }}>
-        <Note text="Singapore's composite reservation gap has risen steadily from 25.8% to 28.8% over two years. This is not a recession signal; it's structural. Prestige expectations are sticky (loss aversion applies to status, not just money), while clearing wages respond to real supply and demand. Sectors with strong demand, like Tech and Healthcare, are self-correcting, while those without, like Arts, Sciences, and Legal, are diverging." />
+        <Note text="Singapore's composite reservation gap sits at 25.7% as of the current release, grounded for the first time in real Diploma and Bachelor's clearing wages from the 2025 government graduate-employment surveys. Prestige expectations are sticky (loss aversion applies to status, not just money), while clearing wages respond to real supply and demand. Sectors with strong demand, like Tech and Healthcare, are self-correcting, while those without, like Arts, Sciences, and Legal, are diverging." />
       </div>
 
       {/* Closing-gap callout — surfaces the positive counter-narrative */}
@@ -769,7 +769,7 @@ function SectorDetail({ sector, onBack }) {
       </div>
       <div style={{ marginBottom: 32 }}>
         <div style={{ fontFamily: serif, fontSize: 16, fontWeight: 600, color: C.ink, marginBottom: 2 }}>Historical Gap & Wages</div>
-        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 12, textTransform: "uppercase", letterSpacing: 0.8 }}>Q1 2023 – Q1 2025</div>
+        <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginBottom: 12, textTransform: "uppercase", letterSpacing: 0.8 }}>Illustrative trend · anchored to the current real release at Q1'25</div>
         <ResponsiveContainer width="100%" height={190}>
           <LineChart data={sector.historical}>
             <CartesianGrid strokeDasharray="2 4" stroke={C.rule} vertical={false} />
@@ -1041,7 +1041,7 @@ function Methodology() {
   const sections = [
     { n: "01", title: "What Is the Reservation Gap?", content: "The Reservation Gap measures the percentage difference between the median salary graduates and job-seekers expect to accept (the reservation wage, inflated by prestige expectations we term Reservation Status) and the actual median salary at which employers and candidates transact, the market-clearing wage. A 0% gap means expectations match reality. Higher gaps indicate structural mispricing: people are holding out for salaries the market isn't offering at scale." },
     { n: "02", title: "Core Theoretical Framework", content: "The model synthesizes three mechanisms. Reservation Status, analogous to reservation wage but prestige-based, draws on Akerlof and Kranton's identity economics (2000). Loss aversion applied to status, drawing on Kahneman and Tversky's prospect theory (1979), predicts that downward revisions in expected status feel disproportionately worse than equivalent gains, creating sticky expectations. Anomic Terror, grounded in Merton's strain theory (1938), describes the psychological distress produced when the gap between culturally prescribed goals and available means widens, which further rigidifies expectations." },
-    { n: "04", title: "Data Sources", content: "Market-clearing wage ranges are grounded in MOE Joint Graduate Employment Survey publications (2022–2025, covering NUS, NTU, SMU, SUTD, SIT, SUSS) and MOM Labour Force in Singapore Advance Release 2025, supplemented by MTI Economic Survey quarterly releases. Demand Index is computed from job posting volume on MyCareersFuture.sg relative to graduate pipeline size from MOE enrollment data. Underemployment figures come from MOM's Comprehensive Labour Force Survey. These sources anchor the clearing-wage side of every measurement in this tool." },
+    { n: "04", title: "Data Sources & Currency", content: "Diploma-level clearing wages: 2025 Polytechnic Graduate Employment Survey, a joint release from Singapore's five polytechnics published January 2026, reporting on the October 2025 graduating cohort. Bachelor's-level clearing wages: 2025 Joint Autonomous Universities Graduate Employment Survey (MOE), reporting on the November 2025 cohort, accessed via secondary sources that cite and republish the primary data.gov.sg release. Master's, PhD, and Called-to-Bar figures are derived, not observed; see the disclosure below. Underemployment and Demand Index figures remain illustrative estimates, not yet grounded in a specific dataset. Data currency: both graduate-employment surveys are published annually, Polytechnic GES typically in January and University GES typically in March, each covering the preceding year's cohort. This site is not connected to a live feed and does not update automatically. Refreshing it means checking for that year's new release around those two points and re-deriving the figures using the method below." },
     { n: "05", title: "What AI Does Here, and What It Doesn't", content: "AI never generates the gap scores, trend analysis, or gap-size tiers; those are derived from the model described above, not from a language model. What AI does generate is the narration layered on top of those numbers. Sector-level annotations (on the Ledger and Sector Detail pages) are pre-written, fixed text. The Personal Assessment page's paragraph is generated live: your inputs and the resulting gap, tier, sector trend, and comparison sectors are passed to a language model as fixed facts, and it writes a short paragraph reasoning over them. It cannot introduce a number that wasn't already computed. If live generation is unavailable, the tool falls back to a pre-written paragraph for your gap tier automatically. Either way, the underlying data and calculations are identical; only the wording differs." },
   ];
   return (
@@ -1072,7 +1072,7 @@ function Methodology() {
         <div>
           <div style={{ fontFamily: serif, fontSize: 17, fontWeight: 600, color: C.ink, marginBottom: 10 }}>What's Observed vs. What's Modeled</div>
           <div style={{ fontSize: 13.5, color: C.inkSec, lineHeight: 1.75, fontFamily: body, maxWidth: 640 }}>
-            This is the distinction to hold onto when reading any number on this site. <strong style={{ color: C.ink }}>Clearing wages</strong> are grounded directly in published MOE and MOM ranges for each sector and qualification tier. <strong style={{ color: C.ink }}>Reservation wages</strong>, and therefore every gap percentage, every quarterly trend line, and every figure labeled "reservation" or "expectation," are <em>modeled estimates</em>, not observed data. No Singapore agency publishes a reservation wage; it isn't a quantity anyone surveys directly. This tool calibrates it from the theoretical framework above (prestige premium, status loss aversion, sector demand asymmetry) applied to observed clearing wages and qualitative signals from graduate sentiment research. The quarterly historical series is a smoothed reconstruction consistent with that framework, not a quarter-by-quarter data pull. Treat every reservation-wage figure and gap percentage in this tool as an illustrative estimate calibrated to a published academic framework: useful for seeing the shape and direction of the mispricing, not as a precise, agency-reported number.
+            This is the distinction to hold onto when reading any number on this site. <strong style={{ color: C.ink }}>Diploma and Bachelor's clearing wages</strong> come directly from the 2025 government graduate-employment surveys described in Section 04, real, dated, and citable. <strong style={{ color: C.ink }}>Master's, PhD, and Called-to-Bar clearing wages</strong> are not observed anywhere, Singapore has no postgraduate equivalent to these surveys. They're derived by applying each field's own real Honours-versus-non-Honours salary differential, a matched real pair already present in the survey data, to the real Bachelor's figure once for Master's and again for the next tier up. <strong style={{ color: C.ink }}>Reservation wages</strong>, and every gap percentage on this site, are modeled, not observed. No agency publishes a reservation wage. This tool calibrates it from the theoretical framework above: a base anchoring premium combined with a sector-specific multiplier informed by each sector's real graduate employment-rate softness and its established prestige narrative. That multiplier is a disclosed judgment call, not a formula anyone could independently reproduce from raw data alone. The quarterly historical trend lines are a shape-preserving reconstruction anchored to the current real figures at one end, not a quarter-by-quarter data pull; Singapore's official wage data isn't published at that granularity.
           </div>
         </div>
       </div>
@@ -1175,7 +1175,7 @@ export default function App() {
               <MapPin size={12} color={C.inkDim} />
               <span style={{ fontSize: 12, color: C.inkSec, fontFamily: body }}>Singapore Edition</span>
             </div>
-            <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginTop: 4 }}>Q1 2025 Release</div>
+            <div style={{ fontFamily: mono, fontSize: 10, color: C.inkDim, marginTop: 4 }}>GES 2025</div>
           </div>
         </div>
       </div>
@@ -1208,7 +1208,7 @@ export default function App() {
         {tab === "methodology" && <Methodology />}
       </div>
       <div style={{ borderTop: `1px solid ${C.ink}`, padding: "18px 32px", maxWidth: 920, width: "100%", display: "flex", justifyContent: "space-between", flexWrap: "wrap", gap: 8 }}>
-        <div style={{ fontSize: 10.5, color: C.inkDim, fontFamily: mono }}>MOE GES 2022–2025 · MOM Labour Force 2025 · MTI Economic Survey · MyCareersFuture.sg</div>
+        <div style={{ fontSize: 10.5, color: C.inkDim, fontFamily: mono }}>MOE Poly GES 2025 · MOE Uni GES 2025 · Derived estimates for advanced tiers</div>
         <div style={{ fontSize: 10.5, color: C.inkDim, fontFamily: mono }}>Reservation wages are modeled estimates, not observed data · AI annotations are explanatory, not advisory</div>
       </div>
     </div>
