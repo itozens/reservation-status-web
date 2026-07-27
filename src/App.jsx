@@ -256,7 +256,7 @@ export default function ParadoxCompanion() {
         }}>
           <div style={{ fontFamily: mono, fontSize: 10, letterSpacing: 2, color: C.inkDim, textTransform: "uppercase", marginBottom: 16 }}>The Paradox, Stated Plainly</div>
           <div style={{ fontFamily: serif, fontSize: 20, fontStyle: "italic", color: C.ink, maxWidth: 620, margin: "0 auto", lineHeight: 1.6 }}>
-            Job vacancies have exceeded the number of unemployed persons every quarter since March 2021.
+            Job vacancies have exceeded the number of unemployed persons continuously since March 2021.
             Graduate pay, for those who land full-time permanent roles, has held flat at $4,500.
             And yet the share of graduates landing those roles has fallen ten percentage points in two years.
           </div>
