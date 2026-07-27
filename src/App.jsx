@@ -241,7 +241,7 @@ export default function ParadoxCompanion() {
           </div>
           <div style={{ fontFamily: serif, fontSize: 34, fontWeight: 700, color: C.ink, letterSpacing: -0.5 }}>The Singapore Paradox</div>
           <div style={{ fontSize: 14, color: C.inkSec, marginTop: 8, maxWidth: 640, lineHeight: 1.6 }}>
-            Real, verified series that only make sense read together. Every figure on this page is either directly stated in the paper's text or its figure captions. Where the paper itself flags a figure as a proxy rather than a direct measurement, this page flags it too, in the same place, rather than smoothing it over.
+            A visual reading of the paper's own data. Every number is cited, not modeled, including the one the paper itself flags as a proxy.
           </div>
         </div>
 
