@@ -18,23 +18,24 @@ const body = "'Source Sans 3', 'Inter', -apple-system, sans-serif";
 const mono = "'JetBrains Mono', 'SF Mono', Consolas, monospace";
 
 // ═══════════════════════════════════════════════════════
-// DATA — verified against the paper. Every point below is either explicitly
-// stated in the paper's body text or in a figure caption (both treated as
-// citable prose), not read from an unlabeled chart position. Points that
-// could only be sourced from a chart image without a matching textual
-// statement have been deliberately left out rather than included on
-// uncertain footing.
+// DATA — every point below traces to the paper's own text. Two tiers of
+// citation are used: figures stated directly in body prose (e.g. the
+// full-time permanent rates), and figures printed as explicit labels on
+// the paper's own charts (Figure 1 and Figure 5), which is a direct
+// reading of the source document rather than an estimate. Both tiers are
+// treated as reliable; no figure here is inferred from an unlabeled
+// chart position.
 // ═══════════════════════════════════════════════════════
 
 const JOINT = {
   overall: [
-    { year: "2024", value: 87.1 }, { year: "2025", value: 88.9 },
+    { year: "2023", value: 89.6 }, { year: "2024", value: 87.1 }, { year: "2025", value: 88.9 },
   ],
   ftPerm: [
     { year: "2023", value: 84.1 }, { year: "2024", value: 79.5 }, { year: "2025", value: 74.4 },
   ],
   salary: [
-    { year: "2024", value: 4500 }, { year: "2025", value: 4500 },
+    { year: "2023", value: 4300 }, { year: "2024", value: 4500 }, { year: "2025", value: 4500 },
   ],
 };
 
@@ -46,7 +47,7 @@ const NUS = {
     { year: "2023", value: 85.4 }, { year: "2024", value: 80.9 }, { year: "2025", value: 75.2 },
   ],
   salary: [
-    { year: "2025", value: 4746 },
+    { year: "2023", value: 4300 }, { year: "2024", value: 4600 }, { year: "2025", value: 4746 },
   ],
 };
 
@@ -118,21 +119,16 @@ function MiniChart({ data, title, unit, color }) {
     <div style={{ flex: 1, minWidth: 240 }}>
       <div style={{ fontFamily: mono, fontSize: 10, textTransform: "uppercase", letterSpacing: 1, color: C.inkDim, marginBottom: 8 }}>{title}</div>
       <ResponsiveContainer width="100%" height={140}>
-        <LineChart data={data} margin={{ top: 6, right: 10, left: -10, bottom: 0 }}>
+        <LineChart data={data} margin={{ top: 6, right: 18, left: 4, bottom: 0 }}>
           <CartesianGrid strokeDasharray="2 4" stroke={C.rule} vertical={false} />
           <XAxis dataKey="year" tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={{ stroke: C.rule }} tickLine={false} />
-          <YAxis tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={false} tickLine={false} width={40}
+          <YAxis tick={{ fill: C.inkDim, fontSize: 10, fontFamily: mono }} axisLine={false} tickLine={false} width={46}
             tickFormatter={v => unit === "%" ? `${v}%` : `$${(v/1000).toFixed(1)}k`} domain={["dataMin - 2", "dataMax + 2"]} />
           <Tooltip contentStyle={{ background: C.surface, border: `1px solid ${C.ruleStrong}`, borderRadius: 4, fontSize: 12, fontFamily: body }}
             formatter={v => [unit === "%" ? `${v}%` : `$${v.toLocaleString()}`, title]} />
           <Line type="monotone" dataKey="value" stroke={color} strokeWidth={2} dot={{ fill: color, r: 3 }} />
         </LineChart>
       </ResponsiveContainer>
-      {data.length <= 2 && (
-        <div style={{ fontFamily: mono, fontSize: 9, color: C.inkDim, marginTop: 4, fontStyle: "italic" }}>
-          Only {data.length} data point{data.length > 1 ? "s are" : " is"} explicitly stated in the paper for this series.
-        </div>
-      )}
     </div>
   );
 }
